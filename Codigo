@@ -1,0 +1,63 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+class RegistroAcademico {
+private:
+    std::string nombre;
+    int creditosAprobados;
+    float promedioPonderado;
+    std::vector<float> notas;
+    std::vector<int> creditosNotas;
+
+public:
+    /**
+     * @brief Constructor que recibe el nombre del estudiante.
+     * @param nombre Nombre del estudiante.
+     */
+    RegistroAcademico(const std::string& nombre)
+        : nombre(nombre), creditosAprobados(0), promedioPonderado(0.0f) {}
+
+    /**
+     * @brief Registra una nota junto con sus créditos.
+     * @param nota Calificación obtenida.
+     * @param creditos Número de créditos de la asignatura.
+     */
+    void registrarNota(float nota, int creditos) {
+        notas.push_back(nota);
+        creditosNotas.push_back(creditos);
+
+        // Asumo que una nota aprobada es >= 3.0
+        if (nota >= 3.0f) {
+            creditosAprobados += creditos;
+        }
+
+        // Calcular promedio ponderado
+        float sumaPonderada = 0.0f;
+        int sumaCreditos = 0;
+
+        for (size_t i = 0; i < notas.size(); ++i) {
+            sumaPonderada += notas[i] * creditosNotas[i];
+            sumaCreditos += creditosNotas[i];
+        }
+
+        promedioPonderado = (sumaCreditos > 0) ? (sumaPonderada / sumaCreditos) : 0.0f;
+    }
+
+    /**
+     * @brief Obtiene el promedio ponderado del estudiante.
+     * @return Promedio ponderado.
+     */
+    float obtenerPromedio() const {
+        return promedioPonderado;
+    }
+
+    /**
+     * @brief Verifica si cumple con los créditos requeridos.
+     * @param creditosRequeridos Cantidad mínima de créditos aprobados.
+     * @return true si cumple, false en caso contrario.
+     */
+    bool cumpleRequisitos(int creditosRequeridos) const {
+        return creditosAprobados >= creditosRequeridos;
+    }
+};
